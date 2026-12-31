@@ -1,0 +1,960 @@
+<!doctype html>
+<html lang="he" dir="rtl" data-preview-all="false">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171b2a">
+  <title>חתונת מוישי &  &amp; חני</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --gold: #d9bd83;
+      --cream: #f7f0e4;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; }
+    body {
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      padding: 22px 14px;
+      background:
+        radial-gradient(ellipse at 50% 12%, rgba(217,189,131,.18), transparent 48%),
+        linear-gradient(145deg, #111522, #24283a 55%, #151927);
+      color: var(--cream);
+      font-family: Arial, "Noto Sans Hebrew", sans-serif;
+    }
+    .card {
+      width: min(100%, 520px);
+      overflow: hidden;
+      border: 1px solid rgba(217,189,131,.55);
+      border-radius: 24px;
+      background: rgba(15,19,31,.78);
+      box-shadow: 0 24px 70px rgba(0,0,0,.38);
+      text-align: center;
+    }
+    .photo-wrap {
+      position: relative;
+      height: clamp(250px, 57vw, 370px);
+      overflow: hidden;
+    }
+    .photo-wrap::after {
+      content: "";
+      position: absolute;
+      inset: 35% 0 0;
+      background: linear-gradient(transparent, rgba(15,19,31,.96));
+    }
+    .photo {
+      width: 100%; height: 100%;
+      display: block;
+      object-fit: cover;
+      object-position: center 39%;
+    }
+    .content {
+      position: relative;
+      margin-top: -34px;
+      padding: 0 20px 30px;
+    }
+    .eyebrow {
+      color: var(--gold);
+      font-size: 13px;
+      letter-spacing: .18em;
+      margin-bottom: 11px;
+    }
+    h1 {
+      margin: 0 0 24px;
+      font-size: clamp(25px, 7vw, 34px);
+      font-weight: 500;
+      line-height: 1.25;
+    }
+    .countdown {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 9px;
+      direction: ltr;
+      margin: 0 auto 25px;
+    }
+    .unit {
+      padding: 15px 4px 12px;
+      border: 1px solid rgba(217,189,131,.38);
+      border-radius: 14px;
+      background: linear-gradient(160deg, rgba(255,255,255,.08), rgba(255,255,255,.025));
+      min-width: 0;
+    }
+    .number {
+      display: block;
+      color: var(--gold);
+      font-size: clamp(27px, 8vw, 40px);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.1;
+    }
+    .label {
+      display: block;
+      margin-top: 7px;
+      color: #e9e0d1;
+      font-size: 12px;
+    }
+    .event-date {
+      font-size: 18px;
+      font-weight: 600;
+      margin: 0 0 9px;
+      color: var(--cream);
+    }
+    .venue {
+      color: var(--gold);
+      font-size: 16px;
+      margin: 0;
+    }
+    .ornament {
+      width: 66px;
+      height: 1px;
+      margin: 22px auto 19px;
+      background: var(--gold);
+      opacity: .8;
+    }
+    .finished { font-size: 22px; color: var(--gold); }
+    @media (max-width: 360px) {
+      .content { padding-inline: 13px; }
+      .countdown { gap: 5px; }
+      .unit { padding-inline: 2px; }
+      .label { font-size: 11px; }
+    }
+
+    /* ── כפתורי פעולה ── */
+    .actions {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 9px;
+      margin-top: 26px;
+    }
+    .action {
+      appearance: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 7px;
+      padding: 13px 4px 11px;
+      border: 1px solid rgba(217,189,131,.38);
+      border-radius: 14px;
+      background: linear-gradient(160deg, rgba(255,255,255,.08), rgba(255,255,255,.025));
+      color: var(--cream);
+      font: inherit;
+      font-size: 13px;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      transition: border-color .15s, background .15s, transform .1s;
+    }
+    .action svg {
+      width: 22px; height: 22px;
+      fill: none;
+      stroke: var(--gold);
+      stroke-width: 1.7;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .action:active { transform: scale(.97); }
+    .action[aria-expanded="true"] {
+      border-color: var(--gold);
+      background: rgba(217,189,131,.14);
+    }
+    .menu {
+      display: flex;
+      gap: 9px;
+      margin-top: 10px;
+    }
+    .menu[hidden] { display: none; }
+    .menu a, .menu button {
+      appearance: none;
+      flex: 1;
+      padding: 12px 8px;
+      border: 1px solid rgba(217,189,131,.55);
+      border-radius: 12px;
+      background: rgba(217,189,131,.1);
+      color: var(--gold);
+      font: inherit;
+      font-size: 14px;
+      text-align: center;
+      text-decoration: none;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .menu a:active, .menu button:active { background: rgba(217,189,131,.22); }
+    .action:focus-visible, .menu a:focus-visible, .menu button:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 2px;
+    }
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+      transform: translate(-50%, 16px);
+      padding: 10px 18px;
+      border: 1px solid rgba(217,189,131,.55);
+      border-radius: 999px;
+      background: rgba(15,19,31,.96);
+      color: var(--cream);
+      font-size: 14px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .2s, transform .2s;
+    }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+  
+    /* ── גלריית 100 הימים ── */
+    .daily-btn {
+      width: 100%;
+      margin: 18px auto 18px;
+      padding: 13px 18px;
+      border: 1px solid rgba(217,189,131,.55);
+      border-radius: 14px;
+      background: linear-gradient(160deg, rgba(255,255,255,.08), rgba(255,255,255,.025));
+      color: var(--cream);
+      font: inherit;
+      font-size: 15px;
+      line-height: 1.4;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .daily-btn small {
+      display: block;
+      margin-top: 3px;
+      color: #d6cbb8;
+      font-size: 12px;
+      font-weight: 400;
+    }
+    .daily-btn:active { background: rgba(217,189,131,.16); }
+    .daily-gal {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: none;
+      flex-direction: column;
+      background: #171b2a;
+      color: var(--cream);
+      padding-top: env(safe-area-inset-top,0px);
+      padding-bottom: env(safe-area-inset-bottom,0px);
+    }
+    .daily-gal.on { display: flex; }
+    .daily-gal-head, .daily-grid {
+      width: 100%;
+      max-width: 520px;
+      margin-inline: auto;
+    }
+    .daily-gal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 18px;
+      border-bottom: 1px solid rgba(217,189,131,.3);
+    }
+    .daily-gal-head h2 { margin: 0; font-size: 20px; font-weight: 500; }
+    .daily-gal-head p { margin: 3px 0 0; font-size: 13px; color: #d6cbb8; }
+    .daily-x {
+      flex: none;
+      width: 40px;
+      height: 40px;
+      border: 1px solid rgba(217,189,131,.4);
+      border-radius: 50%;
+      background: transparent;
+      color: inherit;
+      font-size: 23px;
+      cursor: pointer;
+    }
+    .daily-grid {
+      --daily-size: calc((min(100vw,520px) - 28px - 24px) / 5);
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      padding: 16px 14px 28px;
+      display: grid;
+      grid-template-columns: repeat(5,minmax(0,1fr));
+      grid-auto-rows: var(--daily-size);
+      gap: 6px;
+      align-content: start;
+    }
+    .daily-tile {
+      position: relative;
+      display: block;
+      width: 100%;
+      height: 100%;
+      padding: 0;
+      border: 1px solid rgba(217,189,131,.35);
+      border-radius: 10px;
+      background: transparent;
+      color: #d6cbb8;
+      overflow: hidden;
+      cursor: pointer;
+      font: 400 17px/1 Arial,sans-serif;
+    }
+    .daily-tile.open { border-color: var(--gold); color: var(--cream); }
+    .daily-tile.vid { background: rgba(217,189,131,.15); }
+    .daily-tile.today { box-shadow: 0 0 0 2px var(--gold); }
+    .daily-tile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .daily-tile .daily-in {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+    }
+    .daily-tile .daily-n {
+      position: absolute;
+      top: 4px;
+      inset-inline-start: 4px;
+      padding: 0 6px;
+      border-radius: 8px;
+      background: rgba(0,0,0,.6);
+      color: #fff;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+    .daily-tile .daily-heb {
+      font-size: 10px;
+      line-height: 1.2;
+      color: #d6cbb8;
+      padding-inline: 2px;
+      text-align: center;
+    }
+    .daily-toast {
+      position: absolute;
+      inset-inline: 0;
+      margin: auto;
+      width: max-content;
+      max-width: 90%;
+      bottom: calc(22px + env(safe-area-inset-bottom,0px));
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: var(--cream);
+      color: #171b2a;
+      font-size: 14px;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity .2s, transform .2s;
+      pointer-events: none;
+    }
+    .daily-toast.on { opacity: 1; transform: none; }
+    .daily-view {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      display: none;
+      flex-direction: column;
+      background: #0a0d16;
+      color: #f1ede6;
+      padding-top: env(safe-area-inset-top,0px);
+      padding-bottom: env(safe-area-inset-bottom,0px);
+    }
+    .daily-view.on { display: flex; }
+    .daily-view .daily-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 16px;
+    }
+    .daily-view button {
+      border: 1px solid rgba(255,255,255,.3);
+      background: transparent;
+      color: inherit;
+      border-radius: 999px;
+      padding: 10px 20px;
+      font: 400 16px Arial,sans-serif;
+      cursor: pointer;
+    }
+    .daily-view button.daily-x { width: 40px; height: 40px; padding: 0; font-size: 23px; }
+    .daily-view button:disabled { opacity: .35; cursor: default; }
+    .daily-stage {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 12px;
+    }
+    .daily-stage img, .daily-stage video { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 8px; }
+    .daily-stage .daily-miss { text-align: center; color: #b9bdc9; line-height: 1.7; }
+
+
+    /* ── ציר הזמן ── */
+    .timeline-btn {
+      width: 100%;
+      margin: 12px auto 0;
+      padding: 13px 18px;
+      border: 1px solid rgba(217,189,131,.55);
+      border-radius: 14px;
+      background: linear-gradient(160deg, rgba(255,255,255,.08), rgba(255,255,255,.025));
+      color: var(--cream);
+      font: inherit;
+      font-size: 15px;
+      cursor: pointer;
+    }
+    .timeline-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 70;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      background: rgba(5,8,15,.82);
+    }
+    .timeline-modal.on { display: flex; }
+    .timeline-panel {
+      width: min(100%, 520px);
+      max-height: min(88svh, 760px);
+      overflow-y: auto;
+      padding: 20px 20px 24px;
+      border: 1px solid rgba(217,189,131,.5);
+      border-radius: 22px;
+      background: #f0efed;
+      color: #171b2a;
+      text-align: right;
+      direction: rtl;
+      box-shadow: 0 24px 70px rgba(0,0,0,.45);
+    }
+    .timeline-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+    }
+    .timeline-head h2 { margin: 0; font-size: 22px; font-weight: 600; }
+    .timeline-close {
+      width: 36px; height: 36px;
+      border: 1px solid #c9c4bb;
+      border-radius: 50%;
+      background: transparent;
+      color: #171b2a;
+      font-size: 23px;
+      cursor: pointer;
+    }
+    .timeline-list { position: relative; padding: 2px 0; }
+    .timeline-list::before {
+      content: "";
+      position: absolute;
+      top: 10px; bottom: 12px;
+      right: 8px;
+      width: 1px;
+      background: #c9c5be;
+    }
+    .timeline-item {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr 92px;
+      gap: 12px;
+      min-height: 68px;
+      padding: 0 0 18px;
+    }
+    .timeline-item:last-child { padding-bottom: 0; }
+    .timeline-dot {
+      position: absolute;
+      top: 5px; right: 2px;
+      width: 13px; height: 13px;
+      border: 2px solid #9d7b3c;
+      border-radius: 50%;
+      background: #f0efed;
+      z-index: 1;
+    }
+    .timeline-item.today .timeline-dot {
+      width: 17px; height: 17px; right: 0; top: 3px;
+      border: 4px solid #d9bdc9;
+      background: #a53e68;
+    }
+    .timeline-item.wedding .timeline-dot { background: #9d7b3c; }
+    .timeline-main { padding-right: 28px; }
+    .timeline-name { margin: 0 0 4px; font-weight: 700; font-size: 16px; }
+    .timeline-hebrew { margin: 0 0 3px; color: #4f5665; font-size: 14px; }
+    .timeline-gregorian { margin: 0; color: #697386; font-size: 13px; direction: rtl; }
+    .timeline-status { align-self: center; color: #a53e68; font-size: 13px; text-align: left; white-space: nowrap; }
+    .timeline-item.past .timeline-name, .timeline-item.past .timeline-status { color: #777; }
+
+  </style>
+</head>
+<body>
+  <main class="card">
+   
+     <div class="photo-wrap">
+      <img class="photo" src="image.jpg" alt="אברהם שלח תמונה" >
+    </div>
+    <section class="content">
+      <div class="eyebrow">חתונת השנה</div>
+      <h1>מוישי &amp; חני דייטש</h1>
+      <div class="countdown" id="countdown" aria-label="ספירה לאחור">
+        <div class="unit"><span class="number" id="days">000</span><span class="label">ימים</span></div>
+        <div class="unit"><span class="number" id="hours">00</span><span class="label">שעות</span></div>
+        <div class="unit"><span class="number" id="minutes">00</span><span class="label">דקות</span></div>
+        <div class="unit"><span class="number" id="seconds">00</span><span class="label">שניות</span></div>
+      </div>
+      <div class="ornament"></div>
+      <p class="event-date">יום שלישי · ז׳ אדר ב׳ תשפ״ז</p>
+      <p class="venue">16.03.2027&nbsp; — &nbsp;היכל רוזנברג</p>
+
+      <button class="daily-btn" id="dailyBtn" type="button">
+        ואף על פי שיתמה-100 עם כל זה אחכה לו.
+      </button>
+
+      <button class="timeline-btn" id="timelineBtn" type="button">ציר הזמן</button>
+
+      <div class="actions" role="group" aria-label="פעולות מהירות">
+        <button type="button" class="action" id="navBtn" aria-expanded="false" aria-controls="menu-nav">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg>
+          <span>ניווט לאולם</span>
+        </button>
+        <button type="button" class="action" id="calBtn">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M12 13.2v4.6M9.7 15.5h4.6"/></svg>
+          <span>הוסף ליומן</span>
+        </button>
+        <button type="button" class="action" id="shareBtn" aria-expanded="false" aria-controls="menu-share">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="6" r="2.6"/><circle cx="18" cy="18" r="2.6"/><path d="M8.3 10.8l7.4-3.6M8.3 13.2l7.4 3.6"/></svg>
+          <span>שיתוף</span>
+        </button>
+      </div>
+      <div class="menu" id="menu-nav" hidden>
+        <a id="wazeLink" target="_blank" rel="noopener">Waze</a>
+        <a id="gmapsLink" target="_blank" rel="noopener">Google Maps</a>
+      </div>
+      <div class="menu" id="menu-share" hidden>
+        <a id="waLink" target="_blank" rel="noopener">WhatsApp</a>
+        <button type="button" id="copyBtn">העתק קישור</button>
+      </div>
+    </section>
+  </main>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <div class="timeline-modal" id="timelineModal" role="dialog" aria-modal="true" aria-labelledby="timelineTitle">
+    <section class="timeline-panel">
+      <div class="timeline-head">
+        <!-- <h2 id="timelineTitle">הדרך לחתונה</h2> -->
+        <button class="timeline-close" id="timelineClose" type="button" aria-label="סגירה">×</button>
+      </div>
+      <div class="timeline-list" id="timelineList"></div>
+    </section>
+  </div>
+
+
+  <div class="daily-gal" id="dailyGal" role="dialog" aria-modal="true" aria-labelledby="dailyGalTitle">
+    <div class="daily-gal-head">
+     
+      <button class="daily-x" id="dailyGalClose" type="button" aria-label="סגירה">×</button>
+    </div>
+    <div class="daily-grid" id="dailyGrid"></div>
+    <div class="daily-toast" id="dailyToast" role="status"></div>
+  </div>
+  <div class="daily-view" id="dailyView" role="dialog" aria-modal="true">
+    <div class="daily-bar"><span id="dailyVTitle"></span><button class="daily-x" id="dailyVClose" type="button" aria-label="סגירה">×</button></div>
+    <div class="daily-stage" id="dailyStage"></div>
+    <div class="daily-bar"><button id="dailyVPrev" type="button">הקודמת</button><button id="dailyVNext" type="button">הבאה</button></div>
+  </div>
+
+
+  <script>
+    // 16 במרץ 2027 בשעה 18:00 לפי שעון ישראל
+    const target = new Date('2027-03-16T18:00:00+02:00').getTime();
+    const pad = n => String(n).padStart(2, '0');
+
+    function updateCountdown() {
+      let remaining = target - Date.now();
+      if (remaining <= 0) {
+        document.getElementById('countdown').innerHTML =
+          '<div class="finished" style="grid-column:1/-1">הגיע הרגע! 🎉</div>';
+        return;
+      }
+      const days = Math.floor(remaining / 86400000);
+      remaining %= 86400000;
+      const hours = Math.floor(remaining / 3600000);
+      remaining %= 3600000;
+      const minutes = Math.floor(remaining / 60000);
+      const seconds = Math.floor((remaining % 60000) / 1000);
+
+      document.getElementById('days').textContent = String(days).padStart(2, '0');
+      document.getElementById('hours').textContent = pad(hours);
+      document.getElementById('minutes').textContent = pad(minutes);
+      document.getElementById('seconds').textContent = pad(seconds);
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+
+    // ── ציר הזמן ──
+    const timelineEvents = [
+      { name: 'לחיים', hebrew: 'ט״ו בכסלו', date: '25.11.2026', iso: '2026-11-25' },
+      { name: 'אירוסין', hebrew: 'כ״א בכסלו', date: '1.12.2026', iso: '2026-12-01' },
+      { name: 'יום הולדת מרדכי', hebrew: 'ט׳ בטבת', date: '19.12.2026', iso: '2026-12-19' },
+      { name: 'יום הולדת אסתי', hebrew: 'ט״ז בשבט', date: '24.1.2027', iso: '2027-01-24' },
+      { name: '30 יום קודם החג', hebrew: 'ז׳ באדר א׳', date: '14.2.2027', iso: '2027-02-14' },
+      { name: 'שבת קאפעליטש', hebrew: 'כ"ז באדר א׳', date: '6.3.2027', iso: '2027-03-06' },
+      { name: 'שבת אויפרוף', hebrew: 'ד׳ באדר ב׳', date: '13.3.2027', iso: '2027-03-13' },
+      { name: 'חתונה', hebrew: 'ז׳ באדר ב׳', date: '16.3.2027', iso: '2027-03-16', wedding: true }
+    ];
+    const timelineModal = document.getElementById('timelineModal');
+    const timelineList = document.getElementById('timelineList');
+    function localDay(iso) {
+      const [y, m, d] = iso.split('-').map(Number);
+      return Date.UTC(y, m - 1, d);
+      
+    }
+    function renderTimeline() {
+      const now = new Date();
+      const today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+      timelineList.innerHTML = timelineEvents.map(event => {
+        const diff = Math.round((localDay(event.iso) - today) / 86400000);
+        const isToday = diff === 0;
+        const status = isToday ? 'היום' : diff > 0 ? 'בעוד ' + diff + ' ימים' : '';
+        const classes = [isToday ? 'today' : '', diff < 0 ? 'past' : '', event.wedding ? 'wedding' : ''].filter(Boolean).join(' ');
+        return `<article class="timeline-item ${classes}">
+          <span class="timeline-dot" aria-hidden="true"></span>
+          <div class="timeline-main">
+            <p class="timeline-name">${event.name}</p>
+            <p class="timeline-hebrew">${event.hebrew}</p>
+            <p class="timeline-gregorian">${event.date}</p>
+          </div>
+          <div class="timeline-status">${status}</div>
+        </article>`;
+      }).join('');
+    }
+    document.getElementById('timelineBtn').addEventListener('click', () => {
+      renderTimeline();
+      timelineModal.classList.add('on');
+    });
+    function closeTimeline() { timelineModal.classList.remove('on'); }
+    document.getElementById('timelineClose').addEventListener('click', closeTimeline);
+    timelineModal.addEventListener('click', event => { if (event.target === timelineModal) closeTimeline(); });
+
+    // ── פרטי האירוע (כאן משנים כתובת / שעות) ──
+    const EVENT = {
+      title: 'חתונת השנה מוישי וחני דייטש',
+      venue: 'היכל רוזנברג',
+      // לניווט מדויק יותר אפשר להוסיף עיר/רחוב, למשל: 'היכל רוזנברג, בני ברק'
+      venueQuery: 'היכל רוזנברג',
+      startUtc: '20270316T160000Z', // 18:00 שעון ישראל
+      endUtc:   '20270316T210000Z', // 23:00 שעון ישראל
+      shareUrl: 'https://tinyurl.com/mordechay-esty'
+    };
+
+    const shareText = 'חתונת השנה מוישי וחני דייטש\n16.03.2027 · ' + EVENT.venue;
+    const enc = encodeURIComponent;
+
+    // ── ניווט ──
+    document.getElementById('wazeLink').href =
+      'https://waze.com/ul?q=' + enc(EVENT.venueQuery) + '&navigate=yes';
+    document.getElementById('gmapsLink').href =
+      'https://www.google.com/maps/search/?api=1&query=' + enc(EVENT.venueQuery);
+
+    // ── הוסף ליומן: הורדת קובץ ICS ישירות ──
+    const icsEscape = s => s.replace(/\\/g, '\\\\').replace(/[,;]/g, '\\$&').replace(/\n/g, '\\n');
+    document.getElementById('calBtn').addEventListener('click', () => {
+      toggleMenu(null);
+      const details = EVENT.shareUrl;
+      const stamp = new Date().toISOString().replace(/[-:]|\.\d{3}/g, '');
+      const ics = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//Wedding Countdown//HE',
+        'CALSCALE:GREGORIAN',
+        'BEGIN:VEVENT',
+        'UID:wedding-20270316@countdown',
+        'DTSTAMP:' + stamp,
+        'DTSTART:' + EVENT.startUtc,
+        'DTEND:' + EVENT.endUtc,
+        'SUMMARY:' + icsEscape(EVENT.title),
+        'LOCATION:' + icsEscape(EVENT.venueQuery),
+        'DESCRIPTION:' + icsEscape(details),
+        'BEGIN:VALARM',
+        'TRIGGER:-P1D',
+        'ACTION:DISPLAY',
+        'DESCRIPTION:' + icsEscape(EVENT.title),
+        'END:VALARM',
+        'END:VEVENT',
+        'END:VCALENDAR'
+      ].join('\r\n');
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar;charset=utf-8' }));
+      a.download = 'wedding.ics';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    });
+
+    // ── שיתוף ──
+    document.getElementById('waLink').href =
+      'https://wa.me/?text=' + enc(shareText + '\n' + EVENT.shareUrl);
+
+    const toast = document.getElementById('toast');
+    let toastTimer;
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('show'), 2000);
+    }
+
+    document.getElementById('copyBtn').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(EVENT.shareUrl);
+      } catch (e) {
+        const t = document.createElement('textarea');
+        t.value = EVENT.shareUrl;
+        document.body.appendChild(t);
+        t.select();
+        try { document.execCommand('copy'); } catch (_) {}
+        t.remove();
+      }
+      showToast('הקישור הועתק');
+    });
+
+    // ── תפריטי משנה (ניווט + גיבוי לשיתוף), אחד פתוח בכל רגע ──
+    const menus = [
+      { btn: document.getElementById('navBtn'),   menu: document.getElementById('menu-nav') },
+      { btn: document.getElementById('shareBtn'), menu: document.getElementById('menu-share') }
+    ];
+    function toggleMenu(target) {
+      menus.forEach(({ btn, menu }) => {
+        const open = btn === target && menu.hidden;
+        menu.hidden = !open;
+        btn.setAttribute('aria-expanded', String(open));
+      });
+    }
+    document.getElementById('navBtn').addEventListener('click', () => {
+      // באנדרואיד geo: מפעיל את חלון הבחירה של המערכת עם אפליקציות
+      // ניווט מותקנות שתומכות בפתיחת מיקום (Waze, מפות, Moovit ועוד).
+      if (/Android/i.test(navigator.userAgent)) {
+        window.location.href = 'geo:0,0?q=' + enc(EVENT.venueQuery);
+      } else {
+        // במכשירים/דפדפנים שאינם Android נשאיר את אפשרויות הניווט באתר.
+        toggleMenu(document.getElementById('navBtn'));
+      }
+    });
+
+    // שיתוף: חלון השיתוף המובנה של המכשיר; אם הדפדפן לא תומך — תפריט WhatsApp / העתקה
+    const shareBtn = document.getElementById('shareBtn');
+    shareBtn.addEventListener('click', async () => {
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: EVENT.title, text: shareText, url: EVENT.shareUrl });
+        } catch (e) { /* המשתמש ביטל */ }
+        return;
+      }
+      toggleMenu(shareBtn);
+    });
+  </script>
+
+
+  <script>
+  /* ── גלריית 100 הימים ── */
+  (function(){
+    // תמונה 1 נפתחת ב־7.12.2026 בחצות (שעון ישראל), תמונה 100 ביום החתונה 16.03.2027
+     //var START = new Date("2025-12-07T00:00:00+02:00").getTime();
+    var START = new Date("2026-12-06T18:00:00+02:00").getTime();
+    var TOTAL = 100, DAY = 86400000;
+    var BASE = "images/";
+    var EXTENSIONS = [".jpg", ".jpeg", ".png", ".webp", ".gif", ".mp4", ".webm", ".mov"];
+    var fileCache = {};
+
+    var $ = function(id){ return document.getElementById(id); };
+    var gal = $("dailyGal"), grid = $("dailyGrid"), view = $("dailyView"), stage = $("dailyStage");
+    var cur = 0, shown = -1, toastT;
+    var LOCK = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
+    var PLAY = '<svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
+    var hebrewDayMonthFmt = new Intl.DateTimeFormat("he-IL-u-ca-hebrew", {
+        timeZone: "Asia/Jerusalem",
+        day: "numeric",
+        month: "long"
+      });
+      var hebrewMonthFmt = new Intl.DateTimeFormat("he-IL-u-ca-hebrew", {
+      timeZone: "Asia/Jerusalem",
+      month: "long"
+    });
+    var hebrewDayNumFmt = new Intl.DateTimeFormat("he-IL-u-ca-hebrew", {
+      timeZone: "Asia/Jerusalem",
+      day: "numeric"
+    });
+
+    function numToGematriaDay(n) {
+      var ones = ["", "א", "ב", "ג", "ד", "ה", "ו", "ז", "ח", "ט"];
+      var tens = ["", "י", "כ", "ל"];
+      var t = Math.floor(n / 10);
+      var o = n % 10;
+
+      if (n === 15) return "ט״ו";
+      if (n === 16) return "ט״ז";
+
+      var letters = (tens[t] || "") + (ones[o] || "");
+      if (letters.length === 1) return letters + "׳";
+      return letters.slice(0, -1) + "״" + letters.slice(-1);
+    }
+
+    function hebrewDayMonth(dayNum) {
+      var unlockMs = START + (dayNum - 1) * DAY;
+      var dateObj = new Date(unlockMs);
+
+      var parts = hebrewDayNumFmt.formatToParts(dateObj);
+      var dayPart = parts.find(function (p) { return p.type === "day"; });
+      var hebDay = Number(dayPart ? dayPart.value : 1);
+
+      var monthName = hebrewMonthFmt.format(dateObj);
+      return numToGematriaDay(hebDay) + " " + monthName;
+    }
+
+
+    // המספור המוצג יורד מ־100 ל־1; שמות הקבצים נשארים 1 עד 100.
+    function displayNum(n){ return TOTAL - n + 1; }
+
+    function opened(){
+    if (document.documentElement.dataset.previewAll === "true")
+        return TOTAL;
+
+    var d = Math.floor((Date.now() - START) / DAY) + 1;
+    return Math.max(0, Math.min(TOTAL, d));
+}
+    function file(n){
+      if (!fileCache[n]) {
+        fileCache[n] = (async function(){
+          for (var i = 0; i < EXTENSIONS.length; i++) {
+            var candidate = BASE + displayNum(n) + EXTENSIONS[i];
+            try {
+              var response = await fetch(candidate, { method: "HEAD", cache: "no-store" });
+              if (response.ok) return candidate;
+            } catch (e) {}
+          }
+          return null;
+        })();
+      }
+      return fileCache[n];
+    }
+    function isVid(f){ return /\.(mp4|webm|mov)$/i.test(f); }
+    function label(n){
+      var d = new Date(Date.UTC(2026, 11, 5 + n));
+      return d.getUTCDate() + "." + (d.getUTCMonth() + 1);
+    }
+ 
+    function toast(msg){
+      var t = $("dailyToast");
+      t.textContent = msg;
+      t.classList.add("on");
+      clearTimeout(toastT);
+      toastT = setTimeout(function(){ t.classList.remove("on"); }, 2200);
+    }
+    function tile(n, o){
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "daily-tile" + (n <= o ? " open" : "") + (n === o ? " today" : "");
+      if (n <= o){
+        var num = document.createElement("span");
+        num.className = "daily-n"; num.textContent = displayNum(n);
+        b.setAttribute("aria-label", "פתיחת תמונה " + displayNum(n));
+        b.appendChild(num);
+        file(n).then(function(f){
+          if (!f || !b.isConnected) return;
+          if (isVid(f)){
+            b.classList.add("vid");
+            b.insertAdjacentHTML("afterbegin", '<span class="daily-in">' + PLAY + "</span>");
+          } else {
+            var im = new Image();
+            im.alt = ""; im.loading = "lazy"; im.src = f;
+            im.onerror = function(){ im.remove(); };
+            b.insertBefore(im, num);
+          }
+        });
+        b.onclick = function(){ show(n); };
+      } else {
+        // b.setAttribute("aria-label", "תמונה " + n + " נעולה");
+        // b.innerHTML = '<span class="daily-in"><span>' + n + '</span><span class="daily-lock">' + LOCK + "</span></span>";
+        // b.onclick = function(){ toast("תמונה " + n + " תיפתח ב־" + label(n)); };
+        b.setAttribute("aria-label", "תמונה " + displayNum(n) + " נעולה — תיפתח ב־" + hebrewDayMonth(n));
+b.innerHTML =
+  '<span class="daily-in"><span>' + displayNum(n) + '</span><span class="daily-heb">' + hebrewDayMonth(n) + "</span></span>";
+b.onclick = function () {
+  toast("תמונה " + displayNum(n) + " תיפתח ב־" + hebrewDayMonth(n) + " בשעה 18:00 (" + label(n) + ")");
+};
+      }
+      return b;
+    }
+    function render(){
+      var o = opened(); shown = o;
+      grid.textContent = "";
+      for (var n = 1; n <= TOTAL; n++) grid.appendChild(tile(n, o));
+    }
+
+    function openGal(){
+      render();
+      gal.classList.add("on");
+      document.body.style.overflow = "hidden";
+      var t = grid.querySelector(".today");
+      if (t) t.scrollIntoView({block: "center"});
+    }
+    function closeGal(){
+      gal.classList.remove("on");
+      document.body.style.overflow = "";
+    }
+    function show(n){
+      cur = n;
+      stage.textContent = "";
+      var loading = document.createElement("p");
+      loading.className = "daily-miss";
+      loading.textContent = "טוען...";
+      stage.appendChild(loading);
+      file(n).then(function(f){
+        if (cur !== n || !view.classList.contains("on")) return;
+        stage.textContent = "";
+        if (!f) {
+          var p = document.createElement("p");
+          p.className = "daily-miss";
+          p.textContent = "הקובץ לא נמצא";
+          stage.appendChild(p);
+          return;
+        }
+        var el;
+        if (isVid(f)){
+        el = document.createElement("video");
+        el.controls = true; el.playsInline = true; el.preload = "metadata"; el.src = f;
+      } else {
+        el = new Image(); el.alt = "תמונה " + n; el.src = f;
+      }
+        el.onerror = function(){
+          stage.textContent = "";
+          var p = document.createElement("p");
+          p.className = "daily-miss";
+          p.appendChild(document.createTextNode("הקובץ לא נמצא"));
+          p.appendChild(document.createElement("br"));
+          var label = document.createElement("span");
+          label.dir = "ltr"; label.textContent = f;
+          p.appendChild(label);
+          stage.appendChild(p);
+        };
+        stage.appendChild(el);
+      });
+      $("dailyVTitle").textContent = "תמונה " + displayNum(n) + " מתוך " + TOTAL;
+      $("dailyVPrev").disabled = n <= 1;
+      $("dailyVNext").disabled = n >= opened();
+      view.classList.add("on");
+    }
+    function closeView(){
+      view.classList.remove("on");
+      stage.textContent = "";
+    }
+    function refresh(){
+      if (gal.classList.contains("on") && opened() !== shown) render();
+    }
+
+    $("dailyBtn").onclick = openGal;
+    $("dailyGalClose").onclick = closeGal;
+    $("dailyVClose").onclick = closeView;
+    $("dailyVPrev").onclick = function(){ if (cur > 1) show(cur - 1); };
+    $("dailyVNext").onclick = function(){ if (cur < opened()) show(cur + 1); };
+    document.addEventListener("keydown", function(e){
+      if (e.key !== "Escape") return;
+      if (view.classList.contains("on")) closeView();
+      else if (gal.classList.contains("on")) closeGal();
+    });
+
+    refresh();
+    setInterval(refresh, 60000);
+  })();
+  </script>
+
+
+</body>
+</html>
